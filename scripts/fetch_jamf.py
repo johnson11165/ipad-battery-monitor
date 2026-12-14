@@ -143,7 +143,7 @@ def classify(username: str, name: str):
     for key in (username, name):
         key = (key or "").upper()
         for prefix, label, kind in CARTS:
-        m = re.search(rf"(^|[-_]){re.escape(prefix)}[-_]?(\d+)\s*$", key)
+            m = re.search(rf"(^|[-_]){re.escape(prefix)}[-_]?(\d+)\s*$", key)
             if m:
                 return prefix, label, kind, int(m.group(2))
     return "OTHER", OTHER, "other", None
